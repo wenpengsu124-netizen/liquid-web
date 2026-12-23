@@ -1,0 +1,32 @@
+{
+  "主分析_CfC_事件_真实时间_seed4701": {
+    "intercept": -0.31643643691078777,
+    "slope": 0.7189062310104426,
+    "citl_offset_only": 0.07060444327098259,
+    "converged": true
+  },
+  "主分析_LightGBM_seed4701": {
+    "intercept": 0.38278263267870594,
+    "slope": 1.1855962641312112,
+    "citl_offset_only": 0.11678066811883162,
+    "converged": true
+  },
+  "主分析_LSTM_事件_seed4701": {
+    "intercept": -0.2815176248595922,
+    "slope": 0.8898447319132081,
+    "citl_offset_only": -0.15907865234142624,
+    "converged": true
+  },
+  "主分析_GRUD_事件_seed4701": {
+    "intercept": -0.33165326891821334,
+    "slope": 0.9538878696422897,
+    "citl_offset_only": -0.28466840595015486,
+    "converged": true
+  },
+  "主分析_LR_104特征_seed4701": {
+    "intercept": -0.2684763897390042,
+    "slope": 0.8260414370529725,
+    "citl_offset_only": -0.04366243759056253,
+    "converged": true
+  }
+}

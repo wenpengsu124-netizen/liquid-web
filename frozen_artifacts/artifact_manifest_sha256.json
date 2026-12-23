@@ -1,0 +1,65 @@
+{
+  "version": "step51_frozen_deployment_v1",
+  "generated_at": "2026-12-09T10:09:19",
+  "privacy_guarantee": "Zero patient-level records from PhysioNet 2012 or MIMIC-IV bundled.",
+  "artifacts": {
+    "主分析_CfC_事件_真实时间_seed4701.pt": {
+      "sha256": "d46e0fd9fd7a176e0b01f33a0d0d7f1b23aa951feae892b9bddc4e651d604741",
+      "size_bytes": 375027,
+      "source_relative": "第49步_多模型开发与时间机制/49_多模型开发结果_20261208_041131_855307/冻结模型/主分析_CfC_事件_真实时间_seed4701.pt",
+      "source_sha256": "d46e0fd9fd7a176e0b01f33a0d0d7f1b23aa951feae892b9bddc4e651d604741"
+    },
+    "主分析_LSTM_事件_seed4701.pt": {
+      "sha256": "55f1a91f9908fa449d8306e360c72bccc47797ff076757aa578ce8c14ac6398c",
+      "size_bytes": 419597,
+      "source_relative": "第49步_多模型开发与时间机制/49_多模型开发结果_20261208_041131_855307/冻结模型/主分析_LSTM_事件_seed4701.pt",
+      "source_sha256": "55f1a91f9908fa449d8306e360c72bccc47797ff076757aa578ce8c14ac6398c"
+    },
+    "主分析_GRUD_事件_seed4701.pt": {
+      "sha256": "e25c888b5b7695d91e6d30a7c420c0a41a62089c1c34a1b82232d732e03ff081",
+      "size_bytes": 201983,
+      "source_relative": "第49步_多模型开发与时间机制/49_多模型开发结果_20261208_041131_855307/冻结模型/主分析_GRUD_事件_seed4701.pt",
+      "source_sha256": "e25c888b5b7695d91e6d30a7c420c0a41a62089c1c34a1b82232d732e03ff081"
+    },
+    "主分析_LightGBM_seed4701.lgb.txt": {
+      "sha256": "cd51cc049338c02749b1a43b5cabc035bc2383d8c4e7c07321871dedf3a91003",
+      "size_bytes": 226610,
+      "source_relative": "第49步_多模型开发与时间机制/49_多模型开发结果_20261208_041131_855307/冻结模型/主分析_LightGBM_seed4701.lgb.txt",
+      "source_sha256": "cd51cc049338c02749b1a43b5cabc035bc2383d8c4e7c07321871dedf3a91003"
+    },
+    "主分析_LR_104特征_seed4701.json": {
+      "sha256": "eecd7573c766a27d19b578fce235930525fd384434914de1f10023f4f8566687",
+      "size_bytes": 11314,
+      "source_relative": "第49步_多模型开发与时间机制/49_多模型开发结果_20261208_041131_855307/冻结模型/主分析_LR_104特征_seed4701.json",
+      "source_sha256": "eecd7573c766a27d19b578fce235930525fd384434914de1f10023f4f8566687"
+    },
+    "静态清洗规则_v1.json": {
+      "sha256": "b00b3cdb15cfea080092a28e748cf604d9a392ea1569d2b1b0be6d579f6a66c8",
+      "size_bytes": 2150,
+      "source_relative": "40_两库静态最终输入_v1_20261019_205140_633742/40_静态清洗规则_v1.json",
+      "source_sha256": "b00b3cdb15cfea080092a28e748cf604d9a392ea1569d2b1b0be6d579f6a66c8"
+    },
+    "统一动态数值规则_v2.json": {
+      "sha256": "008a5f5734bb057905c3f040625c82def15c962aac29e176f5ffac97f2877892",
+      "size_bytes": 25745,
+      "source_relative": "44_动态输入重建_20261019_222217_328051/统一动态数值规则_v2_待整体验收.json",
+      "source_sha256": "008a5f5734bb057905c3f040625c82def15c962aac29e176f5ffac97f2877892"
+    },
+    "源域逻辑校准器参数_主分析4701.json": {
+      "sha256": "7b77c970509d02ae538d9dc1416df377093968a73a307cfd857501f8b7a582eb",
+      "size_bytes": 953,
+      "source_relative": "第50步_独立校准锁定验证与SCI图表/50_最终验证与SCI图表结果_20261209_004931_765376/受限逐患者预测_严禁公开/源域逻辑校准器参数.json",
+      "source_sha256": "bb10b215f06629be297cb8464ded4da465ae3d0e15389b93b47af33224c4348e"
+    },
+    "验证基准摘要_Step50.json": {
+      "sha256": "3d82710cc7b64d397b5449c529e3d878f1454b3ecdb2331b3ec1e80251245bbf",
+      "size_bytes": 25225,
+      "source_relative": "50_最终验证与SCI图表结果_20261209_004931_765376/公开论文图表与汇总表/{表2,表3,表6}",
+      "source_sha256": {
+        "公开论文图表与汇总表/表2_核心模型区分度与校准重抽样置信区间.csv": "6ca9fcf8869a19644d87c6c7191e28fb85f17b605c9f199b2bccf42b986176e4",
+        "公开论文图表与汇总表/表3_受控观测缺失与通道移除稳健性表.csv": "4806488858f6a02424708d01fa1759411d24139f5af39283d333c9dc35a10608",
+        "公开论文图表与汇总表/表6_模型复杂度与单病例CPU推理延迟表.csv": "b2f4700f5a0950a6880e07492f10177c77457ee2bbeed48eb2a0e01fcc1c5545"
+      }
+    }
+  }
+}

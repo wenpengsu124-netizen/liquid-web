@@ -1,0 +1,48 @@
+{
+  "version": "static_harmonization_v1",
+  "feature_names": [
+    "Age",
+    "Gender",
+    "Height",
+    "AdmissionWeight"
+  ],
+  "age_cap": 90,
+  "ranges": {
+    "Height": [
+      100,
+      250
+    ],
+    "AdmissionWeight": [
+      20,
+      300
+    ]
+  },
+  "range_basis": "继承MIMIC静态候选v3操作性范围，端点包含；非正常参考区间，非所有范围内数值均正确的证明。",
+  "age_basis": "研究预设的模型输入上限编码；保留源估计年龄及MIMIC脱敏标记，不声称90是真实年龄；本批所有anchor_age_topcoded病例源估计年龄>=91。",
+  "gender_basis": "0=female,1=male; 2012原编码及MIMIC F/M显式映射。",
+  "careunit_policy": "源类别仅保留审计，暂不进入共同静态主输入；不删除任何科室患者。",
+  "missing_policy": "保留缺失及缺失标记，不拟合插补，不标准化。",
+  "time_policy": "继承各库已审计选值时点，定义差异保留；本步不重新提取MIMIC原始事件。",
+  "references": [
+    "https://physionet.org/content/challenge-2012/1.0.0/",
+    "https://physionet.org/content/mimiciv/2.0/"
+  ],
+  "inputs": {
+    "2012_static": {
+      "relative_path": "云端建模数据包_v1/2012_CSV清洗候选导出_20261018_195619_919026_完成/2012_静态基础清洗候选.csv",
+      "sha256": "707984b7db52c97cc3bf3920936190f41ed355a00689914de134b604bfd9ff09"
+    },
+    "2012_labels": {
+      "relative_path": "云端建模数据包_v1/2012_CSV清洗候选导出_20261018_195619_919026_完成/2012_院内死亡标签.csv",
+      "sha256": "50d3ac3cbeeff8463a5c55474d9738668275fb4a83f08f0cb9a4da2406b89441"
+    },
+    "mimic_cohort": {
+      "relative_path": "云端建模数据包_v1/MIMIC_CSV建模候选导出_20261018_193622_040508_完成/01_队列与结局标签.csv.gz",
+      "sha256": "cca0141a5cc435e08849fe81171da7996fd8aa9db7a67143db4a018c21558e09"
+    },
+    "mimic_static": {
+      "relative_path": "云端建模数据包_v1/MIMIC_CSV建模候选导出_20261018_193622_040508_完成/02_静态变量.csv.gz",
+      "sha256": "c48617753391582edb13b2f8010e408ad5bb517f468e72817559cd09580d148b"
+    }
+  }
+}

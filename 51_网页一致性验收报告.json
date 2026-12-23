@@ -1,0 +1,42 @@
+{
+  "prototype": "临床48小时风险计算器网页_v1.2.0",
+  "verified_at": "2026-12-21 15:47:06",
+  "checks": {
+    "frozen_assets_immutability": {
+      "status": "PASSED",
+      "manifest_sha256": "414f91e4f0cd6f96f6961ae934ae96124f38f6b1d5962f7febab074ae4f3bc1a",
+      "n_assets": 9
+    },
+    "routes_and_synthetic_demos": {
+      "status": "PASSED",
+      "demo_cfc_calibrated": {
+        "low_risk_postop": 0.018039419379428816,
+        "high_risk_sepsis": 0.9342063945160097,
+        "sparse_monitoring": 0.024816792917828435
+      }
+    },
+    "edge_rules_csv_stress_and_blackout": {
+      "status": "PASSED"
+    },
+    "zero_cdn_terminology_and_privacy_scan": {
+      "status": "PASSED"
+    },
+    "end_to_end_20_test_parity": {
+      "status": "PASSED",
+      "n_test_patients": 20,
+      "n_with_conflict_hours": 5,
+      "max_abs_diff": {
+        "CfC_事件_真实时间_raw": 1.7881393432617188e-07,
+        "LightGBM_raw": 9.71445146547012e-17,
+        "LSTM_事件_raw": 9.238719939630435e-07,
+        "GRUD_事件_raw": 5.960464477539063e-08,
+        "LR_104特征_raw": 1.1102230246251565e-16,
+        "CfC_事件_真实时间_cal": 1.2790933312523123e-07,
+        "LightGBM_cal": 9.71445146547012e-17,
+        "LSTM_事件_cal": 8.043231196630529e-07,
+        "GRUD_事件_cal": 6.018674947316782e-08,
+        "LR_104特征_cal": 9.71445146547012e-17
+      }
+    }
+  }
+}
