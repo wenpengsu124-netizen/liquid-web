@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>48-h ICU Mortality Risk Calculator | Cross-Database Research Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">48h LANDMARK</div>
+        <div>
+          <h1 data-i18n="appTitle">48-Hour ICU In-Hospital Mortality Risk Calculator</h1>
+          <p class="subtitle" data-i18n="appSubtitle">
+            Frozen Models Trained on PhysioNet Challenge 2012 (Set A) · Locked Cross-Database Evaluation on MIMIC-IV v2.0 (n = 24,350, Same Medical Centre)
+          </p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnProvenance" class="btn btn-ghost" type="button" data-i18n="btnProvenance">
+          SHA-256 &amp; Calibration Audit
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button id="langEn" class="lang-btn active" type="button">EN</button>
+          <button id="langZh" class="lang-btn" type="button">中文</button>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer-bar">
+      <span class="pill-verified" id="healthBadge">Offline Bundle · Loading…</span>
+      <span data-i18n="disclaimerText">
+        Research Demonstration Only — Not a Certified Medical Device. Restricted to adult ICU patients (&ge; 18 yr) alive &amp; in-ICU at 48 hours post-admission. Does not support real-time prediction prior to 48 hours.
+      </span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: Patient Inputs & Stress Simulation -->
+    <section class="panel input-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 data-i18n="demoTitle">1. Synthetic Clinical Archetypes (Zero Real Patient Data)</h2>
+          <span class="tag tag-synthetic" data-i18n="syntheticTag">Synthetic Only</span>
+        </div>
+        <p class="muted-text" data-i18n="demoDesc">
+          One-click synthetic prototypes illustrating low-risk recovery, high-risk septic shock, and sparse monitoring without RespRate.
+        </p>
+        <div class="demo-buttons" id="demoButtons"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 data-i18n="staticTitle">2. Static Baseline Characteristics</h2>
+          <span class="tag" data-i18n="staticRuleTag">Age &ge; 18 (90+ cap)</span>
+        </div>
+        <div class="grid-4">
+          <div class="field">
+            <label for="inputAge" data-i18n="lblAge">Age (yr)</label>
+            <input id="inputAge" type="number" step="0.5" min="0" max="120" placeholder="18 - 90+" />
+          </div>
+          <div class="field">
+            <label for="inputGender" data-i18n="lblGender">Sex</label>
+            <select id="inputGender">
+              <option value="" data-i18n="optMissing">Missing</option>
+              <option value="0" data-i18n="optFemale">0 — Female</option>
+              <option value="1" data-i18n="optMale">1 — Male</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inputHeight" data-i18n="lblHeight">Height (cm)</label>
+            <input id="inputHeight" type="number" step="0.5" placeholder="100 - 250" />
+          </div>
+          <div class="field">
+            <label for="inputWeight" data-i18n="lblWeight">Admission Weight (kg)</label>
+            <input id="inputWeight" type="number" step="0.5" placeholder="20 - 300" />
+          </div>
+        </div>
+        <p class="hint-note" data-i18n="staticWeightNote">
+          Methodological note: PhysioNet 2012 uses t = 0 h admission weight, whereas MIMIC-IV allows [-6 h, +48 h) prior to landmark (sensitivity |&Delta;AUROC| &le; 0.001827). Leave blank if unavailable.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 data-i18n="dynTitle">3. Dynamic Observations [0, 48 h)</h2>
+          <div class="tab-pills">
+            <button id="tabTableBtn" class="tab-btn active" type="button" data-i18n="tabTable">Event Table</button>
+            <button id="tabCsvBtn" class="tab-btn" type="button" data-i18n="tabCsv">CSV Import</button>
+          </div>
+        </div>
+
+        <div id="tabTablePane">
+          <div class="add-event-bar">
+            <div class="field">
+              <label for="addTime" data-i18n="lblTimeHours">Time (h, [0, 48))</label>
+              <input id="addTime" type="number" step="0.05" min="0" max="47.99" value="12.0" />
+            </div>
+            <div class="field field-wide">
+              <label for="addParam" data-i18n="lblVariable">Variable (32 harmonized)</label>
+              <select id="addParam"></select>
+            </div>
+            <div class="field">
+              <label for="addValue" data-i18n="lblValue">Value</label>
+              <input id="addValue" type="number" step="any" placeholder="e.g. 88" />
+            </div>
+            <div class="field field-btn">
+              <button id="btnAddEvent" class="btn btn-secondary" type="button" data-i18n="btnAddRow">+ Add Row</button>
+            </div>
+          </div>
+          <div class="rule-hint-bar" id="ruleHintBar"></div>
+
+          <div class="table-actions">
+            <span class="muted-text" id="eventCountText">0 events in buffer</span>
+            <div>
+              <button id="btnSortEvents" class="btn btn-xs btn-ghost" type="button" data-i18n="btnSortTime">Sort by Time</button>
+              <button id="btnClearEvents" class="btn btn-xs btn-ghost" type="button" data-i18n="btnClearRows">Clear Events</button>
+            </div>
+          </div>
+
+          <div class="event-table-wrap">
+            <table class="data-table" id="eventTable">
+              <thead>
+                <tr>
+                  <th data-i18n="colTime">Time (h)</th>
+                  <th data-i18n="colParam">Variable</th>
+                  <th data-i18n="colVal">Value</th>
+                  <th data-i18n="colUnit">Unit</th>
+                  <th data-i18n="colAct">Action</th>
+                </tr>
+              </thead>
+              <tbody id="eventTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tabCsvPane" class="hidden">
+          <p class="muted-text" data-i18n="csvHelp">
+            Paste CSV or select a local text file supporting <code>time_hours,parameter,value</code> or PhysioNet <code>Time,Parameter,Value</code> (<code>HH:MM</code>).
+          </p>
+          <div class="csv-controls">
+            <input id="csvFileInput" type="file" accept=".csv,.txt" />
+            <button id="btnParseCsv" class="btn btn-secondary" type="button" data-i18n="btnParseCsv">Parse CSV &rarr; Form</button>
+          </div>
+          <textarea id="csvTextArea" rows="9" placeholder="time_hours,parameter,value&#10;0.5,HR,82&#10;0.5,NIMAP,78&#10;4.0,Lactate,1.5"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 data-i18n="stressTitle">4. Missingness &amp; 12-h Blackout Stress Test (Paper Fig. 3 &amp; Supp. Fig. 4)</h2>
+          <span class="tag" data-i18n="stressTag">Synchronised Perturbation</span>
+        </div>
+        <div class="stress-grid">
+          <label class="checkbox-row">
+            <input id="chkMaskRespRate" type="checkbox" />
+            <span data-i18n="chkMaskRR">Mask entire <code>RespRate</code> channel (simulates 27.56% vs 99.72% shift)</span>
+          </label>
+          <div class="field">
+            <label for="selBlackout" data-i18n="lblBlackout">Contiguous 12-hour clinical feed blackout</label>
+            <select id="selBlackout">
+              <option value="none" data-i18n="boNone">None (Full 0–48 h feed)</option>
+              <option value="early_0_12h" data-i18n="boEarly">Early (0–12 h)</option>
+              <option value="mid_18_30h" data-i18n="boMid">Mid (18–30 h)</option>
+              <option value="late_36_48h" data-i18n="boLate">Late (36–48 h — highest impact)</option>
+              <option value="random_12h" data-i18n="boRandom">Random 12 h (uses seed below)</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="selDropRate" data-i18n="lblDropRate">Random dynamic observation dropout</label>
+              <select id="selDropRate">
+                <option value="0" data-i18n="drop0">0% (Full input)</option>
+                <option value="0.25">25%</option>
+                <option value="0.50">50%</option>
+                <option value="0.75">75%</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inputSimSeed" data-i18n="lblSimSeed">Perturbation seed</label>
+              <input id="inputSimSeed" type="number" step="1" min="0" max="2147483647" value="4701" />
+            </div>
+          </div>
+          <p class="hint-note" data-i18n="simSeedNote">
+            Paper primary draws: 4725 (25%), 4750 (50%), 4775 (75%); random 12-h blackout seed: 521201.
+          </p>
+        </div>
+        <div class="predict-bar">
+          <button id="btnPredict" class="btn btn-primary" type="button" data-i18n="btnPredict">
+            Run 48-Hour Risk Prediction (All 5 Frozen Models)
+          </button>
+          <button id="btnResetAll" class="btn btn-ghost" type="button" data-i18n="btnReset">Reset</button>
+        </div>
+        <div id="errorBanner" class="error-banner hidden"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Predictions, Audit, Comparison Table & SVG Trajectory -->
+    <section class="panel output-panel">
+      <div class="card audit-card" id="auditCard">
+        <div class="card-header">
+          <h2 data-i18n="auditTitle">Input Data Quality &amp; Harmonization Audit</h2>
+          <span class="tag" id="auditStatusTag">Ready</span>
+        </div>
+        <div class="audit-metrics" id="auditMetrics">
+          <div class="metric-chip"><span data-i18n="mReceived">Received</span><strong id="mRec">-</strong></div>
+          <div class="metric-chip"><span data-i18n="mEffective">Effective CSR Obs</span><strong id="mEff">-</strong></div>
+          <div class="metric-chip"><span data-i18n="mVars">Vars Covered</span><strong id="mVar">- / 32</strong></div>
+          <div class="metric-chip"><span data-i18n="mMissing">Grid Sparsity</span><strong id="mSparsity">-</strong></div>
+          <div class="metric-chip"><span data-i18n="mRejected">Rejected / Conflicts</span><strong id="mRej">-</strong></div>
+        </div>
+        <div id="warningsList" class="warnings-list"></div>
+        <details id="rejectedDetails" class="rejected-details hidden">
+          <summary data-i18n="viewRejected">Inspect rejected / conflicted records</summary>
+          <table class="data-table compact">
+            <thead>
+              <tr>
+                <th data-i18n="colTime">Time</th>
+                <th data-i18n="colParam">Parameter</th>
+                <th data-i18n="colVal">Raw Value</th>
+                <th data-i18n="colReason">Audit Reason</th>
+              </tr>
+            </thead>
+            <tbody id="rejectedBody"></tbody>
+          </table>
+        </details>
+      </div>
+
+      <div class="hero-grid">
+        <div class="card hero-card hero-cfc">
+          <div class="hero-head">
+            <div>
+              <span class="model-kicker" data-i18n="cfcKicker">Continuous-Time Neural ODE/CfC</span>
+              <h3>CfC (Event, Real &Delta;t)</h3>
+            </div>
+            <span class="tier-badge" id="cfcTierBadge">-</span>
+          </div>
+          <div class="gauge-wrap" id="cfcGauge"></div>
+          <div class="hero-stats">
+            <div>
+              <span data-i18n="lblCalProb">Source-Calibrated Risk</span>
+              <strong id="cfcCalProb" class="stat-main">--%</strong>
+            </div>
+            <div>
+              <span data-i18n="lblRawProb">Uncalibrated Logit Prob</span>
+              <strong id="cfcRawProb">--%</strong>
+            </div>
+            <div>
+              <span data-i18n="lblLatency">CPU Latency</span>
+              <strong id="cfcLatency">-- ms</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hero-card hero-lgb">
+          <div class="hero-head">
+            <div>
+              <span class="model-kicker" data-i18n="lgbKicker">Top Transfer Discrimination Baseline</span>
+              <h3>LightGBM (104-Feature GBDT)</h3>
+            </div>
+            <span class="tier-badge" id="lgbTierBadge">-</span>
+          </div>
+          <div class="gauge-wrap" id="lgbGauge"></div>
+          <div class="hero-stats">
+            <div>
+              <span data-i18n="lblCalProb">Source-Calibrated Risk</span>
+              <strong id="lgbCalProb" class="stat-main">--%</strong>
+            </div>
+            <div>
+              <span data-i18n="lblRawProb">Uncalibrated Prob</span>
+              <strong id="lgbRawProb">--%</strong>
+            </div>
+            <div>
+              <span data-i18n="lblLatency">CPU Latency</span>
+              <strong id="lgbLatency">-- ms</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 data-i18n="compareTitle">All 5 Frozen Models &amp; Locked Cross-Database Benchmarks</h2>
+          <span class="tag" data-i18n="compareTag">Seed 4701 · 2012 Platt Calibrator</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="modelsTable">
+            <thead>
+              <tr>
+                <th data-i18n="colModel">Model</th>
+                <th data-i18n="colCalRisk">Calibrated Risk</th>
+                <th data-i18n="colRawRisk">Raw Risk</th>
+                <th data-i18n="colLatency">CPU (ms)</th>
+                <th data-i18n="colParams">Params</th>
+                <th data-i18n="colTestAuc">2012 Test AUROC</th>
+                <th data-i18n="colMimicAuc">MIMIC-IV AUROC (n=24,350)</th>
+                <th data-i18n="colMimicBrier">MIMIC Cal. Brier</th>
+              </tr>
+            </thead>
+            <tbody id="modelsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 data-i18n="guideTitle">Empirical Model-Selection &amp; Calibration Guide (Paper Table 5)</h2>
+          <span class="tag" data-i18n="guideTag">MIMIC-IV v2.0 · 10-Seed &amp; Blackout Summary</span>
+        </div>
+        <p class="muted-text" data-i18n="guideDesc">
+          Reflects locked single-centre cross-database evaluation from PhysioNet 2012 Set A to MIMIC-IV v2.0 at hour 48 rather than prospective clinical utility. Active stress regimes highlight below.
+        </p>
+        <div class="table-scroll">
+          <table class="data-table guide-table" id="scenarioGuideTable">
+            <thead>
+              <tr>
+                <th data-i18n="colScenario">Clinical Regime / Priority</th>
+                <th data-i18n="colLeader">Observed Leader</th>
+                <th data-i18n="colEvidence">Locked MIMIC-IV Evidence</th>
+                <th data-i18n="colCalCaveat">Local Calibration &amp; Key Caveat</th>
+              </tr>
+            </thead>
+            <tbody id="scenarioGuideBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 data-i18n="trajTitle">0–48 h Irregular Physiological Trajectory Explorer</h2>
+          <div class="traj-controls">
+            <label for="trajVarSelect" data-i18n="lblInspectVar">Variable:</label>
+            <select id="trajVarSelect"></select>
+          </div>
+        </div>
+        <div class="traj-chips" id="trajChips"></div>
+        <div id="trajSvgWrap" class="traj-svg-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Provenance Modal -->
+  <div id="provModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="provBackdrop"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 data-i18n="provModalTitle">Frozen Model Provenance &amp; Calibration Audit</h2>
+        <button id="btnCloseProv" class="btn btn-xs btn-ghost" type="button">✕</button>
+      </div>
+      <div id="provContent" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="liquid_engine.js"></script>
+  <script src="liquid_bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

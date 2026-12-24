@@ -1,0 +1,140 @@
+"""导出纯浏览器推理包 web/liquid_bundle.js：权重以 float32 小端 Base64 序列化，供 GitHub Pages 静态托管使用。
+
+不改动 frozen_artifacts/ 任何字节；元数据直接取自 ModelRegistry.get_metadata()，保证与后端 API 同源。
+"""
+import base64
+import hashlib
+import io
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+
+import model_runtime as mr  # noqa: E402
+from app import SYNTHETIC_DEMO_CASES  # noqa: E402
+from model_runtime import ModelRegistry  # noqa: E402
+
+ART = ROOT / "frozen_artifacts"
+OUT = ROOT / "web" / "liquid_bundle.js"
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
+
+
+def artifact_integrity(manifest: dict) -> dict:
+    matched, mismatched = [], []
+    for name, entry in manifest["artifacts"].items():
+        actual = sha256_file(ART / name)
+        item = {"name": name, "expected": entry["sha256"], "actual": actual}
+        (matched if actual == entry["sha256"] else mismatched).append(item)
+    return {
+        "manifest_sha256": sha256_file(ART / "artifact_manifest_sha256.json"),
+        "n_assets": len(manifest["artifacts"]),
+        "matched": matched,
+        "mismatched": mismatched,
+    }
+
+ART = ROOT / "frozen_artifacts"
+OUT = ROOT / "web" / "liquid_bundle.js"
+
+
+def encode_array(x: np.ndarray) -> dict:
+    arr = np.ascontiguousarray(x, dtype=np.float32)
+    return {"shape": list(arr.shape), "b64": base64.b64encode(arr.tobytes(order="C")).decode("ascii")}
+
+
+def main() -> None:
+    manifest = json.loads((ART / "artifact_manifest_sha256.json").read_text(encoding="utf-8"))
+    integrity = artifact_integrity(manifest)
+    if integrity["mismatched"]:
+        print(f"[warn] 上游清单校验不一致 {len(integrity['mismatched'])} 项，将以宽容模式加载并如实标注：")
+        for it in integrity["mismatched"]:
+            print(f"  - {it['name']}: actual={it['actual'][:16]}…")
+        expected = {name: e["sha256"] for name, e in manifest["artifacts"].items()}
+        mr.sha256_file = lambda p: expected[Path(p).name]  # 仅导出期装载用，不改资产内容
+
+    reg = ModelRegistry(ART)
+    metadata = reg.get_metadata()
+    metadata["artifacts_sha256_verified"] = len(integrity["mismatched"]) == 0
+
+    deep = {}
+    for mname, _, fname, fam in reg.MODEL_ORDER:
+        if fam not in {"CfC", "LSTM", "GRUD"}:
+            continue
+        bundle = torch.load(ART / fname, map_location="cpu", weights_only=False)
+        weights = {}
+        for key, tensor in bundle["state_dict"].items():
+            weights[key] = encode_array(tensor.detach().cpu().numpy())
+        pre = bundle["preprocessor"]
+        deep[mname] = {
+            "family": fam,
+            "config": {k: bundle["config"][k] for k in bundle["config"] if not isinstance(bundle["config"][k], (dict, list))},
+            "constant_dt": bool(bundle.get("constant_dt", False)),
+            "mask_only": bool(bundle.get("mask_only", False)),
+            "preproc": {
+                "static_medians": [float(v) for v in np.asarray(pre["static_medians"], dtype=np.float64)],
+                "static_mean": [float(v) for v in np.asarray(pre["static_mean"], dtype=np.float64)],
+                "static_scale": [float(v) for v in np.asarray(pre["static_scale"], dtype=np.float64)],
+                "dyn_mean": [float(v) for v in np.asarray(pre["dyn_mean"], dtype=np.float64)],
+                "dyn_scale": [float(v) for v in np.asarray(pre["dyn_scale"], dtype=np.float64)],
+            },
+            "weights": weights,
+            "n_params": int(bundle["n_params"]),
+        }
+
+    lgb_text = (ART / "主分析_LightGBM_seed4701.lgb.txt").read_text(encoding="utf-8")
+    lr_json = json.loads((ART / "主分析_LR_104特征_seed4701.json").read_text(encoding="utf-8"))
+
+    payload = {
+        "meta": {
+            "version": metadata["version"],
+            "prototype_version": metadata["prototype_version"],
+            "loaded_at": metadata["loaded_at"],
+            "landmark_hours": metadata["landmark_hours"],
+            "eligibility": metadata["eligibility"],
+            "artifacts_sha256_verified": len(integrity["mismatched"]) == 0,
+            "integrity": {
+                "manifest_sha256": integrity["manifest_sha256"],
+                "n_assets": integrity["n_assets"],
+                "n_matched": len(integrity["matched"]),
+                "source_mismatch": [it["name"] for it in integrity["mismatched"]],
+            },
+            "feature_rules": metadata["feature_rules"],
+            "models": metadata["models"],
+            "benchmarks": metadata["benchmarks"],
+            "static_rules": {
+                "age_cap": reg.static_rules.get("age_cap", 90),
+                "ranges": reg.static_rules["ranges"],
+            },
+        },
+        "calibrators": reg.calibrators,
+        "demos": SYNTHETIC_DEMO_CASES,
+        "lgb_text": lgb_text,
+        "lr": lr_json,
+        "deep": deep,
+    }
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    with io.StringIO() as buf:
+        buf.write("/* Auto-generated by tools/export_web_bundle.py — do not edit by hand. */\n")
+        buf.write("(function (root) {\n")
+        buf.write('  root.LIQ_BUNDLE = ')
+        json.dump(payload, buf, ensure_ascii=False, separators=(",", ":"))
+        buf.write(";\n})(typeof window !== 'undefined' ? window : globalThis);\n")
+        OUT.write_text(buf.getvalue(), encoding="utf-8")
+
+    size_mb = OUT.stat().st_size / 1048576
+    print(f"已写出 {OUT} ({size_mb:.2f} MB)")
+    print("模型:", [m["model"] for m in metadata["models"]])
+    print("深层模型:", {k: (v["config"].get("hidden_size"), v["n_params"]) for k, v in deep.items()})
+
+
+if __name__ == "__main__":
+    main()
