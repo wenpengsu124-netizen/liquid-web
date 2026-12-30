@@ -197,8 +197,8 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="48-Hour ICU Mortality Risk Calculator (Cross-Database Research Prototype)",
-    version="1.2.0",
+    title="ICU 成人患者 48 小时预后风险评估工具（临床试用版）",
+    version="2.0.0",
     lifespan=lifespan,
 )
 

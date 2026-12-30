@@ -17,7 +17,7 @@ ROOT = HERE.parent
 
 def main() -> None:
     report = {
-        "prototype": "临床48小时风险计算器网页_v1.2.0",
+        "prototype": "临床48小时预后风险评估工具_临床试用版_v2.0.0",
         "verified_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "checks": {},
     }
