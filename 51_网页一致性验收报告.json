@@ -1,6 +1,6 @@
 {
-  "prototype": "临床48小时预后风险评估工具_临床试用版_v2.0.0",
-  "verified_at": "2026-12-30 19:20:21",
+  "prototype": "临床48小时预后风险评估工具_v2.1.0",
+  "verified_at": "2026-12-31 09:29:46",
   "checks": {
     "frozen_assets_immutability": {
       "status": "PASSED",

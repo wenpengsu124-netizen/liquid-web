@@ -3,178 +3,432 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICU 成人患者 48 小时预后风险评估工具（临床试用版）</title>
+  <title>ICU 成人患者 48 小时预后风险评估工具</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
+  <!-- Sticky Minimal Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge" data-i18n="brandBadge">48h 临床试用</div>
-        <h1 data-i18n="appTitle">ICU 成人患者 48 小时预后风险评估工具（临床试用版）</h1>
+      <a class="brand" href="#hero">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="4"/>
+            <path d="M6.5 12h2.4l1.7-4 2.4 8 1.9-4h2.6"/>
+          </svg>
+        </span>
+        <span class="brand-text" data-i18n="appTitle">ICU 成人患者 48 小时预后风险评估工具</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#workflow" data-i18n="navWorkflow">使用流程</a>
+        <a href="#workspace" data-i18n="navWorkspace">在线评估</a>
+        <a href="#performance" data-i18n="navPerf">验证概况</a>
+        <a href="#guide" data-i18n="navGuide">适用说明</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="#workspace" class="btn-nav-cta" data-i18n="ctaStartShort">开始评估 →</a>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button id="langZh" class="lang-btn active" type="button">中文</button>
+          <button id="langEn" class="lang-btn" type="button">EN</button>
+        </div>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language switch">
-        <button id="langZh" class="lang-btn active" type="button">中文</button>
-        <button id="langEn" class="lang-btn" type="button">EN</button>
-      </div>
-    </div>
-    <div class="notice-bar" data-i18n="noticeText">
-      仅限院内科研试用参考，不作为独立临床诊疗依据；适用对象：入 ICU 满 48 小时仍存活且在科的成人患者（≥ 18 岁）。
     </div>
   </header>
 
-  <main class="container">
-    <!-- 如何使用 -->
-    <details class="card guide-card" open>
-      <summary class="guide-summary">
-        <span data-i18n="guideTitle">如何使用</span>
-        <span class="guide-toggle-hint" data-i18n="guideHint">点击折叠 / 展开</span>
-      </summary>
-      <ol class="guide-steps">
-        <li>
-          <strong data-i18n="step1Title">确认适用对象</strong>
-          <span data-i18n="step1Body">入 ICU 满 48 小时且仍存活在科的成人患者（≥ 18 岁）；不支持入科 48 小时前的实时预警。</span>
-        </li>
-        <li>
-          <strong data-i18n="step2Title">录入前 48 小时数据</strong>
-          <span data-i18n="step2Body">在左侧填写 4 项基线特征（缺失项可留空），通过「手动录入」或「CSV 导入」添加入科 [0, 48) 小时内的监测与检验记录（涵盖 32 项常用 ICU 指标，系统自动校验单位与合理范围）。</span>
-        </li>
-        <li>
-          <strong data-i18n="step3Title">查看多模型风险评估</strong>
-          <span data-i18n="step3Body">点击「开始评估风险」，右侧即时展示 5 个已锁定模型的院内死亡预测概率与低/中/高风险分层，供临床团队参考。</span>
-        </li>
-      </ol>
-    </details>
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="pill-dot"></span>
+            <span data-i18n="heroBadge">48h 预测地标 · 本地推理 · 零数据上传</span>
+          </div>
 
-    <div class="workspace">
-      <!-- 左栏：数据录入 -->
-      <section class="panel">
-        <div class="card">
-          <h2 class="card-title" data-i18n="staticTitle">患者基本基线</h2>
-          <div class="grid-2">
-            <div class="field">
-              <label for="inputAge" data-i18n="lblAge">年龄（岁）</label>
-              <input id="inputAge" type="number" step="0.5" min="0" max="120" placeholder="18 – 90+" />
+          <h1 class="hero-title" id="heroTitle">
+            <span data-i18n="heroTitlePre">成人 ICU 患者</span><br />
+            <span class="hero-accent" data-i18n="heroTitleAccent">48 小时预后风险</span><br />
+            <span data-i18n="heroTitlePost">多模型评估工具</span>
+          </h1>
+
+          <p class="hero-desc" data-i18n="heroDesc">
+            融合液态神经网络、循环网络与梯度提升树等 5 个锁定模型，基于入科前 48 小时常规基线与不规则监测记录，辅助临床快速完成院内死亡风险评估与场景化模型参考。
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#workspace" class="btn btn-primary btn-lg" data-i18n="ctaStart">开始评估 →</a>
+            <a href="#workflow" class="btn btn-outline btn-lg" data-i18n="ctaWorkflow">查看使用流程</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong class="mono">32+4</strong>
+              <span data-i18n="hStat1">统一临床指标</span>
             </div>
-            <div class="field">
-              <label for="inputGender" data-i18n="lblGender">性别</label>
-              <select id="inputGender">
-                <option value="" data-i18n="optMissing">缺失 / 未填</option>
-                <option value="0" data-i18n="optFemale">女</option>
-                <option value="1" data-i18n="optMale">男</option>
-              </select>
+            <div class="hero-stat">
+              <strong class="mono">5</strong>
+              <span data-i18n="hStat2">锁定预测模型</span>
             </div>
-            <div class="field">
-              <label for="inputHeight" data-i18n="lblHeight">身高（cm）</label>
-              <input id="inputHeight" type="number" step="0.5" placeholder="100 – 250（可留空）" />
+            <div class="hero-stat">
+              <strong class="mono">24,350</strong>
+              <span data-i18n="hStat3">跨库验证例数</span>
             </div>
-            <div class="field">
-              <label for="inputWeight" data-i18n="lblWeight">入科体重（kg）</label>
-              <input id="inputWeight" type="number" step="0.5" placeholder="20 – 300（可留空）" />
+            <div class="hero-stat">
+              <strong class="mono">0</strong>
+              <span data-i18n="hStat4">数据上传记录</span>
             </div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title" data-i18n="dynTitle">0–48 小时动态监测与检验记录</h2>
-            <div class="tab-pills">
-              <button id="tabTableBtn" class="tab-btn active" type="button" data-i18n="tabTable">手动录入</button>
-              <button id="tabCsvBtn" class="tab-btn" type="button" data-i18n="tabCsv">CSV 导入</button>
+        <!-- Schematic Glass Window Preview Card -->
+        <div class="hero-visual" aria-label="Interface schematic preview">
+          <div class="preview-window">
+            <div class="preview-bar">
+              <div class="win-dots"><span></span><span></span><span></span></div>
+              <span class="win-path mono">icu-48h / preview</span>
+              <span class="win-status">
+                <span class="status-dot emerald"></span>
+                <span data-i18n="prevReady">本地推理就绪 · 5 模型</span>
+              </span>
+            </div>
+
+            <div class="preview-body">
+              <div class="prev-head-row">
+                <span class="prev-label" data-i18n="prevTagHeader">已录入特征示意</span>
+                <span class="prev-sub mono" data-i18n="prevTagSub">示意预览</span>
+              </div>
+
+              <div class="prev-tags">
+                <span class="tag-pill tag-present mono">HR · 84 bpm</span>
+                <span class="tag-pill tag-present mono">NIMAP · 78 mmHg</span>
+                <span class="tag-pill tag-present mono">GCS · 15</span>
+                <span class="tag-pill tag-present mono">Lactate · 1.3</span>
+                <span class="tag-pill tag-present mono">Creatinine · 1.0</span>
+                <span class="tag-pill tag-absent mono">¬ RespRate 未测</span>
+              </div>
+
+              <div class="prev-section-label" data-i18n="prevListLabel">多模型风险评估示意（自动标注优先参考）</div>
+
+              <div class="prev-cards">
+                <div class="prev-card prev-card-rec">
+                  <span class="rank-num active mono">1</span>
+                  <div class="prev-card-info">
+                    <strong>LightGBM</strong>
+                    <span data-i18n="prevM1Sub">梯度提升树 · 优先参考</span>
+                  </div>
+                  <span class="prev-pct mono">0.68%</span>
+                </div>
+                <div class="prev-card">
+                  <span class="rank-num mono">2</span>
+                  <div class="prev-card-info">
+                    <strong>CfC</strong>
+                    <span data-i18n="prevM2Sub">液态神经网络</span>
+                  </div>
+                  <span class="prev-pct mono">4.46%</span>
+                </div>
+                <div class="prev-card">
+                  <span class="rank-num mono">3</span>
+                  <div class="prev-card-info">
+                    <strong>LSTM</strong>
+                    <span data-i18n="prevM3Sub">长短期记忆网络</span>
+                  </div>
+                  <span class="prev-pct mono">2.27%</span>
+                </div>
+              </div>
+
+              <div class="prev-foot mono" data-i18n="prevFoot">
+                纯本地计算 · 无需登录 · 仅供决策参考
+              </div>
             </div>
           </div>
 
-          <div id="tabTablePane">
-            <div class="add-row">
-              <div class="field">
-                <label for="addTime" data-i18n="lblTimeHours">时刻 (h)</label>
-                <input id="addTime" type="number" step="0.1" min="0" max="47.99" value="12.0" />
-              </div>
-              <div class="field">
-                <label for="addParam" data-i18n="lblVariable">指标（32 项）</label>
-                <select id="addParam"></select>
-              </div>
-              <div class="field">
-                <label for="addValue" data-i18n="lblValue">数值</label>
-                <input id="addValue" type="number" step="any" placeholder="输入数值" />
-              </div>
-              <button id="btnAddEvent" class="btn btn-secondary" type="button" data-i18n="btnAddRow">+ 添加</button>
+          <div class="floating-status">
+            <div class="fs-head">
+              <span class="status-dot emerald"></span>
+              <span data-i18n="fsTitle">场景自动识别</span>
             </div>
-            <p class="rule-hint" id="ruleHintBar"></p>
-
-            <div class="list-bar">
-              <span class="muted" id="eventCountText">已录入 0 条记录</span>
-              <div class="list-actions">
-                <button id="btnSortEvents" class="btn-link" type="button" data-i18n="btnSortTime">按时间排序</button>
-                <button id="btnClearEvents" class="btn-link btn-link-danger" type="button" data-i18n="btnClearRows">清空记录</button>
-              </div>
+            <div class="fs-row">
+              <span data-i18n="fsK1">监测指标</span>
+              <strong class="mono">32 项</strong>
             </div>
-
-            <div class="event-table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="colTime">时刻 (h)</th>
-                    <th data-i18n="colParam">指标</th>
-                    <th data-i18n="colVal">数值</th>
-                    <th data-i18n="colUnit">单位</th>
-                    <th class="col-center" data-i18n="colAct">删除</th>
-                  </tr>
-                </thead>
-                <tbody id="eventTableBody"></tbody>
-              </table>
-              <div id="emptyEventsHint" class="empty-inline" data-i18n="emptyEvents">暂无记录，请在上方添加或切换至 CSV 导入</div>
+            <div class="fs-row">
+              <span data-i18n="fsK2">运行模式</span>
+              <strong class="mono" data-i18n="fsV2">本地</strong>
             </div>
-          </div>
-
-          <div id="tabCsvPane" class="hidden">
-            <p class="csv-hint" data-i18n="csvHelp">
-              支持上传文件或直接粘贴：<code>time_hours,parameter,value</code> 或 <code>Time,Parameter,Value</code>（支持 <code>HH:MM</code> 格式）。
-            </p>
-            <div class="csv-bar">
-              <input id="csvFileInput" type="file" accept=".csv,.txt" />
-              <button id="btnParseCsv" class="btn btn-secondary" type="button" data-i18n="btnParseCsv">解析 CSV 填入列表</button>
+            <div class="fs-row">
+              <span data-i18n="fsK3">模型数量</span>
+              <strong class="mono">5</strong>
             </div>
-            <textarea id="csvTextArea" rows="8" placeholder="time_hours,parameter,value&#10;1.0,HR,92&#10;1.0,NIMAP,75&#10;4.0,Lactate,1.8"></textarea>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="action-bar">
-          <button id="btnPredict" class="btn btn-primary" type="button" data-i18n="btnPredict">开始评估风险</button>
-          <button id="btnResetAll" class="btn btn-ghost" type="button" data-i18n="btnReset">清空重置</button>
-        </div>
-        <div id="errorBanner" class="error-banner hidden" role="alert"></div>
-      </section>
-
-      <!-- 右栏：预测结果 -->
-      <section class="panel">
-        <div class="card results-card">
-          <div class="card-head">
-            <h2 class="card-title" data-i18n="resultsTitle">预测结果</h2>
-            <span class="subtitle-chip" data-i18n="resultsChip">5 个模型院内死亡风险概率</span>
-          </div>
-
-          <div id="emptyResultState" class="empty-state">
-            <p data-i18n="emptyResultText">请在左侧录入患者信息并点击「开始评估风险」</p>
-          </div>
-
-          <div id="resultContent" class="hidden">
-            <div id="recommendBanner" class="recommend-banner hidden"></div>
-            <table class="result-table">
-              <thead>
-                <tr>
-                  <th data-i18n="colModel">模型</th>
-                  <th data-i18n="colProb">预测院内死亡概率</th>
-                  <th class="col-right" data-i18n="colTier">风险分层</th>
-                </tr>
-              </thead>
-              <tbody id="modelsTableBody"></tbody>
-            </table>
-            <p class="summary-caption" id="inputSummaryText"></p>
-          </div>
+    <!-- Workflow Section (3 Horizontal Steps) -->
+    <section id="workflow" class="section">
+      <div class="section-inner">
+        <div class="section-head">
+          <div class="eyebrow">WORKFLOW · <span data-i18n="wfEyebrow">使用流程</span></div>
+          <h2 class="section-title" data-i18n="wfTitle">三步完成 48 小时预后风险评估</h2>
         </div>
 
-        <!-- 各模型适用场景说明（默认折叠） -->
+        <div class="wf-grid">
+          <div class="wf-card">
+            <div class="wf-top">
+              <span class="wf-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>
+                </svg>
+              </span>
+              <span class="wf-step mono">01</span>
+            </div>
+            <h3 data-i18n="step1Title">确认适用对象</h3>
+            <p data-i18n="step1Body">入 ICU 满 48 小时且仍存活在科的成人患者（≥ 18 岁）；不支持入科 48 小时前的实时预警。</p>
+          </div>
+
+          <div class="wf-card">
+            <div class="wf-top">
+              <span class="wf-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+              </span>
+              <span class="wf-step mono">02</span>
+            </div>
+            <h3 data-i18n="step2Title">录入前 48 小时数据</h3>
+            <p data-i18n="step2Body">填写 4 项基线特征（缺失可留空），通过手动录入或 CSV 导入添加 [0, 48) 小时内的监测与检验记录，系统自动校验单位与合理范围。</p>
+          </div>
+
+          <div class="wf-card">
+            <div class="wf-top">
+              <span class="wf-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
+                </svg>
+              </span>
+              <span class="wf-step mono">03</span>
+            </div>
+            <h3 data-i18n="step3Title">获取风险与自动推荐</h3>
+            <p data-i18n="step3Body">点击「开始评估风险」，右侧同步展示 5 个模型的死亡概率与分层，并根据输入特征自动标注当前场景「优先参考」模型。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Assessment Workspace -->
+    <section id="workspace" class="section section-tinted">
+      <div class="section-inner">
+        <div class="section-head">
+          <div class="eyebrow">ASSESSMENT WORKSPACE · <span data-i18n="wsEyebrow">在线风险评估</span></div>
+          <h2 class="section-title" data-i18n="wsTitle">免登录即开即用，数据不离开本地设备</h2>
+          <p class="section-notice" data-i18n="noticeText">
+            仅供科研与临床决策参考，不替代临床医师独立判断；适用对象：入 ICU 满 48 小时仍存活且在科的成人患者（≥ 18 岁）。
+          </p>
+        </div>
+
+        <div class="ws-grid">
+          <!-- Left Column: Input -->
+          <div class="ws-col">
+            <div class="card">
+              <h3 class="card-title" data-i18n="staticTitle">患者基本基线</h3>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="inputAge" data-i18n="lblAge">年龄（岁）</label>
+                  <input id="inputAge" class="mono-input" type="number" step="0.5" min="0" max="120" placeholder="18 – 90+" />
+                </div>
+                <div class="field">
+                  <label for="inputGender" data-i18n="lblGender">性别</label>
+                  <select id="inputGender">
+                    <option value="" data-i18n="optMissing">缺失 / 未填</option>
+                    <option value="0" data-i18n="optFemale">女</option>
+                    <option value="1" data-i18n="optMale">男</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="inputHeight" data-i18n="lblHeight">身高（cm）</label>
+                  <input id="inputHeight" class="mono-input" type="number" step="0.5" placeholder="100 – 250（可留空）" />
+                </div>
+                <div class="field">
+                  <label for="inputWeight" data-i18n="lblWeight">入科体重（kg）</label>
+                  <input id="inputWeight" class="mono-input" type="number" step="0.5" placeholder="20 – 300（可留空）" />
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title" data-i18n="dynTitle">0–48 小时动态监测与检验记录</h3>
+                <div class="tab-pills">
+                  <button id="tabTableBtn" class="tab-btn active" type="button" data-i18n="tabTable">手动录入</button>
+                  <button id="tabCsvBtn" class="tab-btn" type="button" data-i18n="tabCsv">CSV 导入</button>
+                </div>
+              </div>
+
+              <div id="tabTablePane">
+                <div class="add-row">
+                  <div class="field">
+                    <label for="addTime" data-i18n="lblTimeHours">时刻 (h)</label>
+                    <input id="addTime" class="mono-input" type="number" step="0.1" min="0" max="47.99" value="12.0" />
+                  </div>
+                  <div class="field">
+                    <label for="addParam" data-i18n="lblVariable">指标（32 项）</label>
+                    <select id="addParam"></select>
+                  </div>
+                  <div class="field">
+                    <label for="addValue" data-i18n="lblValue">数值</label>
+                    <input id="addValue" class="mono-input" type="number" step="any" placeholder="输入数值" />
+                  </div>
+                  <button id="btnAddEvent" class="btn btn-soft" type="button" data-i18n="btnAddRow">+ 添加</button>
+                </div>
+                <p class="rule-hint mono" id="ruleHintBar"></p>
+
+                <div class="list-bar">
+                  <span class="muted mono" id="eventCountText">已录入 0 条记录</span>
+                  <div class="list-actions">
+                    <button id="btnSortEvents" class="btn-link" type="button" data-i18n="btnSortTime">按时间排序</button>
+                    <button id="btnClearEvents" class="btn-link btn-link-danger" type="button" data-i18n="btnClearRows">清空记录</button>
+                  </div>
+                </div>
+
+                <div class="event-table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="colTime">时刻 (h)</th>
+                        <th data-i18n="colParam">指标</th>
+                        <th data-i18n="colVal">数值</th>
+                        <th data-i18n="colUnit">单位</th>
+                        <th class="col-center" data-i18n="colAct">删除</th>
+                      </tr>
+                    </thead>
+                    <tbody id="eventTableBody"></tbody>
+                  </table>
+                  <div id="emptyEventsHint" class="empty-inline" data-i18n="emptyEvents">暂无记录，请在上方添加或切换至 CSV 导入</div>
+                </div>
+              </div>
+
+              <div id="tabCsvPane" class="hidden">
+                <p class="csv-hint" data-i18n="csvHelp">
+                  支持上传文件或直接粘贴：time_hours,parameter,value 或 Time,Parameter,Value（支持 HH:MM 格式）。
+                </p>
+                <div class="csv-bar">
+                  <input id="csvFileInput" type="file" accept=".csv,.txt" />
+                  <button id="btnParseCsv" class="btn btn-soft" type="button" data-i18n="btnParseCsv">解析 CSV 填入列表</button>
+                </div>
+                <textarea id="csvTextArea" class="mono-input" rows="8" placeholder="time_hours,parameter,value&#10;1.0,HR,84&#10;1.0,NIMAP,78&#10;4.0,Lactate,1.3"></textarea>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button id="btnPredict" class="btn btn-primary" type="button" data-i18n="btnPredict">开始评估风险</button>
+              <button id="btnResetAll" class="btn btn-outline" type="button" data-i18n="btnReset">清空重置</button>
+            </div>
+            <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+          </div>
+
+          <!-- Right Column: Output Cards -->
+          <div class="ws-col">
+            <div class="card results-card">
+              <div class="card-head">
+                <h3 class="card-title" data-i18n="resultsTitle">预测结果</h3>
+                <span class="status-pill" id="resultStatusPill">
+                  <span class="status-dot muted-dot" id="resultStatusDot"></span>
+                  <span id="resultStatusText" data-i18n="statusWaiting">等待录入</span>
+                </span>
+              </div>
+
+              <div id="emptyResultState" class="empty-state">
+                <div class="empty-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12h4l3-7 4 14 3-7h4"/>
+                  </svg>
+                </div>
+                <p data-i18n="emptyResultText">请在左侧录入患者信息并点击「开始评估风险」</p>
+              </div>
+
+              <div id="resultContent" class="hidden">
+                <!-- Present vs Negated Clinical Tags -->
+                <div id="featureTagsWrap" class="feature-tags-wrap"></div>
+
+                <!-- Auto Recommendation Banner -->
+                <div id="recommendBanner" class="recommend-banner hidden"></div>
+
+                <!-- Card-style 5-Model Results (Fixed Order) -->
+                <div id="modelsList" class="models-list"></div>
+
+                <!-- Provenance Footer Strip -->
+                <div class="result-foot mono" id="inputSummaryText"></div>
+              </div>
+            </div>
+
+            <!-- Conditional Data Quality Notices -->
+            <div id="alertsCard" class="card alerts-card hidden">
+              <h3 class="card-title" data-i18n="alertsTitle">数据异常与提示</h3>
+              <div id="warningsList" class="warnings-list"></div>
+              <div id="rejectedWrap" class="hidden">
+                <p class="rejected-label" id="rejectedSummary"></p>
+                <div class="event-table-wrap compact-wrap">
+                  <table class="data-table compact">
+                    <thead>
+                      <tr>
+                        <th data-i18n="colTime">时刻</th>
+                        <th data-i18n="colParam">指标</th>
+                        <th data-i18n="colRawVal">原值</th>
+                        <th data-i18n="colReason">原因</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rejectedBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Validation Bento Grid -->
+    <section id="performance" class="section">
+      <div class="section-inner">
+        <div class="section-head">
+          <div class="eyebrow">VALIDATION · <span data-i18n="perfEyebrow">客观验证概况</span></div>
+          <h2 class="section-title" data-i18n="perfTitle">经大规模同院跨库锁定验证的实证表现</h2>
+          <p class="section-sub" data-i18n="perfSub">
+            以下指标源自 PhysioNet Challenge 2012 Set A 开发校准后、在 MIMIC-IV v2.0 队列上的锁定验证结果（同一医疗中心不同时期与电子病历系统）。
+          </p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-cell">
+            <div class="bento-kicker mono">LOCKED COHORT</div>
+            <div class="bento-metric mono">24,350<span class="bento-unit" data-i18n="b1Unit">例患者</span></div>
+            <p data-i18n="b1Desc">锁定验证队列含 2,870 例院内死亡（源域 Set A 3,991 例开发与校准），统一 48 小时预测地标。</p>
+          </div>
+          <div class="bento-cell">
+            <div class="bento-kicker mono">ROUTINE MONITORING</div>
+            <div class="bento-metric mono">0.8297<span class="bento-unit">AUROC</span></div>
+            <p data-i18n="b2Desc">常规监测下 LightGBM 排序区分度（95% CI 0.822–0.837）与源域校准 Brier（0.0866）整体最优。</p>
+          </div>
+          <div class="bento-cell">
+            <div class="bento-kicker mono">MISSINGNESS &amp; BLACKOUT</div>
+            <div class="bento-metric mono">0.0928<span class="bento-unit">Brier</span></div>
+            <p data-i18n="b3Desc">75% 极端随机删测（10 种子）下 CfC 主模型校准误差最低；末段 36–48 h 断流下 LSTM 降幅（−0.0102）最小。</p>
+          </div>
+          <div class="bento-cell">
+            <div class="bento-kicker mono">LOCAL PRIVACY</div>
+            <div class="bento-metric mono">0<span class="bento-unit" data-i18n="b4Unit">数据上传</span></div>
+            <p data-i18n="b4Desc">覆盖 32 项动态指标与 4 项基线，5 个锁定模型在本地浏览器端运行，输入数据不离开当前设备。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Model Selection Guide -->
+    <section id="guide" class="section section-bottom">
+      <div class="section-inner">
+        <div class="eyebrow">MODEL GUIDE · <span data-i18n="guideEyebrow">适用说明</span></div>
         <details class="card model-guide-card">
           <summary class="guide-summary">
             <span data-i18n="modelGuideTitle">各模型适用场景说明</span>
@@ -198,33 +452,18 @@
               <span data-i18n="mg4Body">仅缺失呼吸频率时 LightGBM 综合排序仍最高，CfC / LSTM 受呼吸频率缺失影响最小；逻辑回归 (LR) 仅作传统线性基线对照，对数据缺失较为敏感。</span>
             </li>
           </ul>
-          <p class="model-guide-foot" data-i18n="modelGuideFoot">注：以上推荐依据回顾性跨库验证规律自动匹配，仅作临床试用参考。</p>
+          <p class="model-guide-foot" data-i18n="modelGuideFoot">注：以上推荐依据回顾性跨库验证规律自动匹配，仅供科研与临床决策参考。</p>
         </details>
-
-        <!-- 数据异常与提示（仅存在异常或警告时显示） -->
-        <div id="alertsCard" class="card alerts-card hidden">
-          <h2 class="card-title" data-i18n="alertsTitle">数据异常与提示</h2>
-          <div id="warningsList" class="warnings-list"></div>
-          <div id="rejectedWrap" class="hidden">
-            <p class="rejected-label" id="rejectedSummary"></p>
-            <div class="event-table-wrap compact-wrap">
-              <table class="data-table compact">
-                <thead>
-                  <tr>
-                    <th data-i18n="colTime">时刻</th>
-                    <th data-i18n="colParam">指标</th>
-                    <th data-i18n="colRawVal">原值</th>
-                    <th data-i18n="colReason">原因</th>
-                  </tr>
-                </thead>
-                <tbody id="rejectedBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span data-i18n="footerLeft">ICU 成人患者 48 小时预后风险评估工具 · 纯本地计算，不上传或存储任何输入信息</span>
+      <span data-i18n="footerRight">仅供科研与临床决策参考，不替代临床医师独立判断</span>
+    </div>
+  </footer>
 
   <script src="/static/app.js"></script>
 </body>

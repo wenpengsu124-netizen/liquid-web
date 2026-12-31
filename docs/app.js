@@ -5,18 +5,48 @@
 
   const I18N = {
     zh: {
-      docTitle: "ICU 成人患者 48 小时预后风险评估工具（临床试用版）",
-      brandBadge: "48h 临床试用",
-      appTitle: "ICU 成人患者 48 小时预后风险评估工具（临床试用版）",
-      noticeText: "仅限院内科研试用参考，不作为独立临床诊疗依据；适用对象：入 ICU 满 48 小时仍存活且在科的成人患者（≥ 18 岁）。",
-      guideTitle: "如何使用",
-      guideHint: "点击折叠 / 展开",
-      step1Title: "1. 确认适用对象",
+      docTitle: "ICU 成人患者 48 小时预后风险评估工具",
+      appTitle: "ICU 成人患者 48 小时预后风险评估工具",
+      navWorkflow: "使用流程",
+      navWorkspace: "在线评估",
+      navPerf: "验证概况",
+      navGuide: "适用说明",
+      ctaStartShort: "开始评估 →",
+      heroBadge: "48h 预测地标 · 本地推理 · 零数据上传",
+      heroTitlePre: "成人 ICU 患者",
+      heroTitleAccent: "48 小时预后风险",
+      heroTitlePost: "多模型评估工具",
+      heroDesc: "融合液态神经网络、循环网络与梯度提升树等 5 个锁定模型，基于入科前 48 小时常规基线与不规则监测记录，辅助临床快速完成院内死亡风险评估与场景化模型参考。",
+      ctaStart: "开始评估 →",
+      ctaWorkflow: "查看使用流程",
+      hStat1: "统一临床指标",
+      hStat2: "锁定预测模型",
+      hStat3: "跨库验证例数",
+      hStat4: "数据上传记录",
+      prevReady: "本地推理就绪 · 5 模型",
+      prevTagHeader: "已录入特征示意",
+      prevTagSub: "示意预览",
+      prevListLabel: "多模型风险评估示意（自动标注优先参考）",
+      prevM1Sub: "梯度提升树 · 优先参考",
+      prevM2Sub: "液态神经网络",
+      prevM3Sub: "长短期记忆网络",
+      prevFoot: "纯本地计算 · 无需登录 · 仅供决策参考",
+      fsTitle: "场景自动识别",
+      fsK1: "监测指标",
+      fsK2: "运行模式",
+      fsV2: "本地",
+      fsK3: "模型数量",
+      wfEyebrow: "使用流程",
+      wfTitle: "三步完成 48 小时预后风险评估",
+      step1Title: "确认适用对象",
       step1Body: "入 ICU 满 48 小时且仍存活在科的成人患者（≥ 18 岁）；不支持入科 48 小时前的实时预警。",
-      step2Title: "2. 录入前 48 小时数据",
-      step2Body: "在左侧填写 4 项基线特征（缺失项可留空），通过「手动录入」或「CSV 导入」添加入科 [0, 48) 小时内的监测与检验记录（涵盖 32 项常用 ICU 指标，系统自动校验单位与合理范围）。",
-      step3Title: "3. 查看多模型风险评估",
-      step3Body: "点击「开始评估风险」，右侧即时展示 5 个已锁定模型的院内死亡预测概率与低/中/高风险分层，供临床团队参考。",
+      step2Title: "录入前 48 小时数据",
+      step2Body: "填写 4 项基线特征（缺失可留空），通过手动录入或 CSV 导入添加 [0, 48) 小时内的监测与检验记录，系统自动校验单位与合理范围。",
+      step3Title: "获取风险与自动推荐",
+      step3Body: "点击「开始评估风险」，右侧同步展示 5 个模型的死亡概率与分层，并根据输入特征自动标注当前场景「优先参考」模型。",
+      wsEyebrow: "在线风险评估",
+      wsTitle: "免登录即开即用，数据不离开本地设备",
+      noticeText: "仅供科研与临床决策参考，不替代临床医师独立判断；适用对象：入 ICU 满 48 小时仍存活且在科的成人患者（≥ 18 岁）。",
       staticTitle: "患者基本基线",
       lblAge: "年龄（岁）",
       phAge: "18 – 90+",
@@ -49,12 +79,23 @@
       btnPredict: "开始评估风险",
       btnReset: "清空重置",
       resultsTitle: "预测结果",
-      resultsChip: "5 个模型院内死亡风险概率",
+      statusWaiting: "等待录入",
+      statusDone: "评估完成",
       emptyResultText: "请在左侧录入患者信息并点击「开始评估风险」",
-      colModel: "模型",
-      colProb: "预测院内死亡概率",
-      colTier: "风险分层",
       recBadge: "优先参考",
+      alertsTitle: "数据异常与提示",
+      colRawVal: "原值",
+      colReason: "原因",
+      perfEyebrow: "客观验证概况",
+      perfTitle: "经大规模同院跨库锁定验证的实证表现",
+      perfSub: "以下指标源自 PhysioNet Challenge 2012 Set A 开发校准后、在 MIMIC-IV v2.0 队列上的锁定验证结果（同一医疗中心不同时期与电子病历系统）。",
+      b1Unit: "例患者",
+      b1Desc: "锁定验证队列含 2,870 例院内死亡（源域 Set A 3,991 例开发与校准），统一 48 小时预测地标。",
+      b2Desc: "常规监测下 LightGBM 排序区分度（95% CI 0.822–0.837）与源域校准 Brier（0.0866）整体最优。",
+      b3Desc: "75% 极端随机删测（10 种子）下 CfC 主模型校准误差最低；末段 36–48 h 断流下 LSTM 降幅（−0.0102）最小。",
+      b4Unit: "数据上传",
+      b4Desc: "覆盖 32 项动态指标与 4 项基线，5 个锁定模型在本地浏览器端运行，输入数据不离开当前设备。",
+      guideEyebrow: "适用说明",
       modelGuideTitle: "各模型适用场景说明",
       modelGuideHint: "点击展开查看",
       mg1Title: "常规 0–48 小时监测较完整：",
@@ -65,24 +106,53 @@
       mg3Body: "侧重预测概率稳健性时优先参考液态神经网络 (CfC)；侧重危重患者排序分诊时，LightGBM 仍保持最高排序区分度。",
       mg4Title: "仅缺失呼吸频率与线性基线对照：",
       mg4Body: "仅缺失呼吸频率时 LightGBM 综合排序仍最高，CfC / LSTM 受呼吸频率缺失影响最小；逻辑回归 (LR) 仅作传统线性基线对照，对数据缺失较为敏感。",
-      modelGuideFoot: "注：以上推荐依据回顾性跨库验证规律自动匹配，仅作临床试用参考。",
-      alertsTitle: "数据异常与提示",
-      colRawVal: "原值",
-      colReason: "原因",
+      modelGuideFoot: "注：以上推荐依据回顾性跨库验证规律自动匹配，仅供科研与临床决策参考。",
+      footerLeft: "ICU 成人患者 48 小时预后风险评估工具 · 纯本地计算，不上传或存储任何输入信息",
+      footerRight: "仅供科研与临床决策参考，不替代临床医师独立判断",
     },
     en: {
-      docTitle: "48-Hour ICU Adult Prognostic Risk Assessment Tool (Clinical Pilot)",
-      brandBadge: "48h Pilot",
-      appTitle: "48-Hour ICU Adult Prognostic Risk Assessment Tool (Clinical Pilot)",
-      noticeText: "For internal research pilot reference only; not an independent clinical decision tool. Eligible: adult ICU patients (≥ 18 yr) alive and in-ICU at 48 hours post-admission.",
-      guideTitle: "How to Use",
-      guideHint: "Click to collapse / expand",
-      step1Title: "1. Confirm Eligibility",
-      step1Body: "Adult patients (≥ 18 years) alive and still in the ICU at 48 hours post-admission. Not intended for real-time prediction before hour 48.",
-      step2Title: "2. Enter First 48-h Data",
-      step2Body: "Fill in the 4 baseline fields on the left (leave blank if missing), then add [0, 48) h observations via Manual Entry or CSV Import (32 standard ICU variables; units and ranges are checked automatically).",
-      step3Title: "3. Review Risk Estimates",
-      step3Body: "Click 'Estimate Risk' to view predicted in-hospital mortality probabilities and Low / Moderate / High risk tiers across all 5 locked models.",
+      docTitle: "48-Hour ICU Adult Prognostic Risk Assessment Tool",
+      appTitle: "48-Hour ICU Adult Prognostic Risk Assessment Tool",
+      navWorkflow: "Workflow",
+      navWorkspace: "Assess",
+      navPerf: "Validation",
+      navGuide: "Model Guide",
+      ctaStartShort: "Start →",
+      heroBadge: "48h Landmark · Local Inference · Zero Upload",
+      heroTitlePre: "Adult ICU",
+      heroTitleAccent: "48-Hour Prognostic Risk",
+      heroTitlePost: "Multi-Model Tool",
+      heroDesc: "Integrates 5 locked models—including liquid neural networks, recurrent networks, and boosted trees—to estimate in-hospital mortality risk from first-48-hour baseline and irregular monitoring records with scenario-aware model guidance.",
+      ctaStart: "Start Assessment →",
+      ctaWorkflow: "View Workflow",
+      hStat1: "Clinical Variables",
+      hStat2: "Locked Models",
+      hStat3: "Validation Cohort",
+      hStat4: "Uploaded Records",
+      prevReady: "Local Ready · 5 Models",
+      prevTagHeader: "Sample Recorded Features",
+      prevTagSub: "Schematic",
+      prevListLabel: "Multi-model output preview (auto-highlighted)",
+      prevM1Sub: "Boosted Trees · Recommended",
+      prevM2Sub: "Liquid Neural Network",
+      prevM3Sub: "LSTM Network",
+      prevFoot: "Local-only · No login · Decision-support reference",
+      fsTitle: "Regime Detection",
+      fsK1: "Variables",
+      fsK2: "Execution",
+      fsV2: "Local",
+      fsK3: "Models",
+      wfEyebrow: "Workflow",
+      wfTitle: "Three steps to a 48-hour prognostic estimate",
+      step1Title: "Confirm Eligibility",
+      step1Body: "Adult patients (≥ 18 yr) alive and still in the ICU at 48 hours post-admission. Not intended for real-time prediction before hour 48.",
+      step2Title: "Enter First 48-h Data",
+      step2Body: "Fill in the 4 baseline fields (leave blank if missing), then add [0, 48) h records via Manual Entry or CSV Import with automatic range checks.",
+      step3Title: "Review Risk & Guidance",
+      step3Body: "Click 'Estimate Risk' to view mortality probabilities and risk tiers across all 5 models, with automatic highlighting of the best-matched model.",
+      wsEyebrow: "Assessment Workspace",
+      wsTitle: "No login required—data never leaves your device",
+      noticeText: "For research and clinical decision-support reference only; does not replace independent clinical judgement. Eligible: adult ICU patients (≥ 18 yr) alive and in-ICU at 48 hours post-admission.",
       staticTitle: "Baseline Characteristics",
       lblAge: "Age (years)",
       phAge: "18 – 90+",
@@ -115,12 +185,23 @@
       btnPredict: "Estimate Risk",
       btnReset: "Clear & Reset",
       resultsTitle: "Risk Estimates",
-      resultsChip: "5-Model In-Hospital Mortality Risk",
+      statusWaiting: "Awaiting input",
+      statusDone: "Completed",
       emptyResultText: "Enter patient data on the left and click 'Estimate Risk'.",
-      colModel: "Model",
-      colProb: "Predicted Mortality Risk",
-      colTier: "Risk Tier",
       recBadge: "Recommended",
+      alertsTitle: "Data Quality Notices",
+      colRawVal: "Raw Value",
+      colReason: "Reason",
+      perfEyebrow: "Validation Summary",
+      perfTitle: "Evidence from locked same-hospital cross-database evaluation",
+      perfSub: "Metrics reflect models developed and calibrated on PhysioNet Challenge 2012 Set A and locked for evaluation on MIMIC-IV v2.0 (same medical centre across an EHR transition).",
+      b1Unit: "patients",
+      b1Desc: "Locked validation cohort with 2,870 in-hospital deaths (3,991 Set A stays for development and calibration) at the 48-h landmark.",
+      b2Desc: "Under routine monitoring, LightGBM achieved the highest AUROC (95% CI 0.822–0.837) and lowest source-calibrated Brier (0.0866).",
+      b3Desc: "Under 75% random removal (10 seeds), CfC led primary-model Brier; under late 36–48 h silence, LSTM showed the smallest ΔAUROC (−0.0102).",
+      b4Unit: "uploads",
+      b4Desc: "32 dynamic and 4 baseline inputs evaluated locally across 5 locked models in your browser—no records leave your device.",
+      guideEyebrow: "Model Guide",
       modelGuideTitle: "When to Use Each Model",
       modelGuideHint: "Click to expand",
       mg1Title: "Routine 0–48 h monitoring:",
@@ -131,19 +212,18 @@
       mg3Body: "Prefer Liquid Neural Network (CfC) for probability stability; LightGBM still keeps the highest ranking discrimination for triage.",
       mg4Title: "Missing respiratory rate & linear baseline:",
       mg4Body: "When only respiratory rate is absent, LightGBM keeps the top ranking while CfC / LSTM are least sensitive; Logistic Regression (LR) serves only as a linear reference and is sensitive to missing data.",
-      modelGuideFoot: "Note: Recommendations are matched automatically from retrospective cross-database findings for clinical pilot reference only.",
-      alertsTitle: "Data Quality Notices",
-      colRawVal: "Raw Value",
-      colReason: "Reason",
+      modelGuideFoot: "Note: Recommendations are matched automatically from retrospective cross-database findings for research and clinical decision-support reference only.",
+      footerLeft: "48-Hour ICU Adult Prognostic Risk Assessment Tool · Local computation only, zero data uploaded or stored",
+      footerRight: "For research and clinical decision-support reference only; does not replace independent clinical judgement",
     },
   };
 
   const MODEL_LABELS = {
-    CfC_事件_真实时间: { zh: "液态神经网络 (CfC)", en: "Liquid Neural Network (CfC)" },
-    LightGBM: { zh: "梯度提升树 (LightGBM)", en: "Gradient-Boosted Trees (LightGBM)" },
-    LSTM_事件: { zh: "长短期记忆网络 (LSTM)", en: "LSTM Network" },
-    GRUD_事件: { zh: "缺失衰减循环网络 (GRU-D)", en: "GRU-D Network" },
-    LR_104特征: { zh: "逻辑回归 (LR)", en: "Logistic Regression (LR)" },
+    CfC_事件_真实时间: { zh: "液态神经网络 (CfC)", en: "Liquid Neural Network (CfC)", subZh: "连续时间闭式门控 · 事件序列", subEn: "Closed-form continuous-time · Event stream" },
+    LightGBM: { zh: "梯度提升树 (LightGBM)", en: "Gradient-Boosted Trees (LightGBM)", subZh: "48 小时汇总特征树模型", subEn: "48-h summary feature trees" },
+    LSTM_事件: { zh: "长短期记忆网络 (LSTM)", en: "LSTM Network", subZh: "离散步长循环网络 · 有效末步", subEn: "Discrete recurrent · Last valid step" },
+    GRUD_事件: { zh: "缺失衰减循环网络 (GRU-D)", en: "GRU-D Network", subZh: "缺失时长指数衰减机制", subEn: "Exponential missingness decay" },
+    LR_104特征: { zh: "逻辑回归 (LR)", en: "Logistic Regression (LR)", subZh: "L2 正则化线性基线对照", subEn: "L2-regularised linear baseline" },
   };
 
   const TIER_LABELS = {
@@ -257,12 +337,12 @@
 
     if (state.lang === "zh") {
       const intStr = r.integer_required ? "，须为整数" : "";
-      const wNote = r.feature_name === "Weight" ? "；t = 0 h 体重请填入左侧「入科体重」" : "";
-      el("ruleHintBar").textContent = `单位：${r.unit} ｜ 有效范围：${loStr} 且 ${hiStr}${intStr}${wNote}`;
+      const wNote = r.feature_name === "Weight" ? "；t = 0 h 体重请填入「入科体重」" : "";
+      el("ruleHintBar").textContent = `单位: ${r.unit} | 范围: ${loStr} 且 ${hiStr}${intStr}${wNote}`;
     } else {
       const intStr = r.integer_required ? " · integer only" : "";
-      const wNote = r.feature_name === "Weight" ? " · enter t = 0 h weight under Admission Weight" : "";
-      el("ruleHintBar").textContent = `Unit: ${r.unit} | Valid range: ${loEn} and ${hiEn}${intStr}${wNote}`;
+      const wNote = r.feature_name === "Weight" ? " · enter t=0 weight under Admission Weight" : "";
+      el("ruleHintBar").textContent = `Unit: ${r.unit} | Range: ${loEn} and ${hiEn}${intStr}${wNote}`;
     }
   }
 
@@ -294,10 +374,10 @@
       const label = rule && state.lang === "zh" ? `${rule.cn_name} (${ev.parameter})` : ev.parameter;
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>${ev.time_hours.toFixed(2)}</td>
+        <td class="mono">${ev.time_hours.toFixed(2)}</td>
         <td><strong>${escapeHtml(label)}</strong></td>
-        <td>${ev.value}</td>
-        <td>${escapeHtml(unit)}</td>
+        <td class="mono">${ev.value}</td>
+        <td class="mono">${escapeHtml(unit)}</td>
         <td class="col-center"><button type="button" class="btn-del" aria-label="Remove">×</button></td>
       `;
       tr.querySelector("button").addEventListener("click", () => {
@@ -360,6 +440,9 @@
     el("resultContent").classList.add("hidden");
     el("recommendBanner").classList.add("hidden");
     el("alertsCard").classList.add("hidden");
+    el("resultStatusPill").classList.remove("ready");
+    el("resultStatusDot").className = "status-dot muted-dot";
+    el("resultStatusText").textContent = I18N[state.lang].statusWaiting;
     hideError();
   }
 
@@ -411,6 +494,7 @@
       return {
         recommendedModel: null,
         isWarn: true,
+        isLateGap,
         zh: "当前未录入任何 [0, 48 h) 有效动态记录，5 个模型均退化为仅依赖基线特征与人群先验，无优先推荐模型，结果仅供粗略参考。",
         en: "No valid [0, 48 h) dynamic observations entered. All 5 models fall back to baseline features and cohort priors, so no single model is prioritized.",
       };
@@ -422,6 +506,7 @@
       return {
         recommendedModel: "CfC_事件_真实时间",
         isWarn: false,
+        isLateGap,
         zh: `当前监测高度稀疏（覆盖 ${vars} / 32 项指标、${eff} 条记录${lateNoteZh}）：概率稳健性优先参考液态神经网络 (CfC)；若侧重危重患者排序分诊，请同步参考梯度提升树 (LightGBM)。`,
         en: `Highly sparse monitoring (${vars} / 32 variables, ${eff} records${lateNoteEn}): prefer Liquid Neural Network (CfC) for probability stability, and cross-check LightGBM for triage ranking.`,
       };
@@ -431,6 +516,7 @@
       return {
         recommendedModel: "LSTM_事件",
         isWarn: false,
+        isLateGap,
         zh: "检测到末段 36–48 小时无有效记录：优先参考长短期记忆网络 (LSTM)（对末段数据中断最稳健）；若侧重患者排序可同步参考 LightGBM。",
         en: "No valid records in hours 36–48: prefer LSTM for the best robustness to late monitoring interruptions, and cross-check LightGBM for ranking.",
       };
@@ -440,6 +526,7 @@
       return {
         recommendedModel: "LightGBM",
         isWarn: false,
+        isLateGap,
         zh: "当前缺少呼吸频率 (RespRate) 记录，其余监测相对充足：优先参考梯度提升树 (LightGBM)（综合排序最高）；CfC 与 LSTM 受呼吸频率缺失影响最小。",
         en: "Respiratory rate (RespRate) is absent while other monitoring is adequate: prefer LightGBM (highest overall ranking); CfC and LSTM are least sensitive to missing RespRate.",
       };
@@ -448,58 +535,117 @@
     return {
       recommendedModel: "LightGBM",
       isWarn: false,
+      isLateGap,
       zh: `当前覆盖 0–48 小时多时段监测（${vars} / 32 项指标，${eff} 条记录）：优先参考梯度提升树 (LightGBM)，综合排序与概率准确度整体最优。`,
       en: `Multi-window 0–48 h monitoring (${vars} / 32 variables, ${eff} records): prefer Gradient-Boosted Trees (LightGBM) for the strongest overall ranking and calibration.`,
     };
+  }
+
+  function renderFeatureTags(data, rec) {
+    const wrap = el("featureTagsWrap");
+    wrap.innerHTML = "";
+    const trajs = data.trajectories || {};
+    const audit = data.data_audit || {};
+    const st = data.static_clean || {};
+    const presentVars = Object.keys(trajs);
+    const maxShow = 10;
+
+    presentVars.slice(0, maxShow).forEach((v) => {
+      const rule = state.rulesByName[v];
+      const lbl = state.lang === "zh" && rule ? `${rule.cn_name} · ${v}` : v;
+      const chip = document.createElement("span");
+      chip.className = "tag-pill tag-present mono";
+      chip.textContent = lbl;
+      wrap.appendChild(chip);
+    });
+
+    if (presentVars.length > maxShow) {
+      const more = document.createElement("span");
+      more.className = "tag-pill tag-overflow mono";
+      more.textContent = state.lang === "zh" ? `+${presentVars.length - maxShow} 项` : `+${presentVars.length - maxShow} more`;
+      wrap.appendChild(more);
+    }
+
+    const absents = [];
+    if (audit.resprate_observed_hours === 0) {
+      absents.push(state.lang === "zh" ? "¬ RespRate 未测" : "¬ RespRate absent");
+    }
+    if (rec.isLateGap) {
+      absents.push(state.lang === "zh" ? "¬ 36–48h 无更新" : "¬ No 36–48h data");
+    }
+    if (st.Height == null) {
+      absents.push(state.lang === "zh" ? "¬ 身高未填" : "¬ Height missing");
+    }
+    if (st.AdmissionWeight == null) {
+      absents.push(state.lang === "zh" ? "¬ 体重未填" : "¬ Weight missing");
+    }
+
+    absents.forEach((txt) => {
+      const chip = document.createElement("span");
+      chip.className = "tag-pill tag-absent mono";
+      chip.textContent = txt;
+      wrap.appendChild(chip);
+    });
   }
 
   function renderPrediction(data) {
     el("emptyResultState").classList.add("hidden");
     el("resultContent").classList.remove("hidden");
 
+    el("resultStatusPill").classList.add("ready");
+    el("resultStatusDot").className = "status-dot emerald";
+    el("resultStatusText").textContent = I18N[state.lang].statusDone;
+
     const audit = data.data_audit || {};
     const rec = evaluateClinicalRegime(audit, data.trajectories || {});
+    renderFeatureTags(data, rec);
+
     const banner = el("recommendBanner");
     banner.textContent = state.lang === "zh" ? rec.zh : rec.en;
     banner.className = `recommend-banner${rec.isWarn ? " banner-warn" : ""}`;
 
     const badgeTxt = I18N[state.lang].recBadge;
-    const tbody = el("modelsTableBody");
-    tbody.innerHTML = "";
-    (data.all_models || []).forEach((m) => {
+    const list = el("modelsList");
+    list.innerHTML = "";
+    (data.all_models || []).forEach((m, idx) => {
       const pct = Math.max(0, Math.min(100, m.calibrated_prob * 100));
-      const mLabelObj = MODEL_LABELS[m.model];
-      const mLabel = mLabelObj ? mLabelObj[state.lang] : m.model;
+      const metaObj = MODEL_LABELS[m.model] || {};
+      const mLabel = metaObj[state.lang] || m.model;
+      const mSub = state.lang === "zh" ? (metaObj.subZh || "") : (metaObj.subEn || "");
       const tierCode = (m.risk_tier && m.risk_tier.code) || "low";
       const tLabel = TIER_LABELS[tierCode] ? TIER_LABELS[tierCode][state.lang] : (state.lang === "zh" ? m.risk_tier.zh : m.risk_tier.en);
       const isRec = rec.recommendedModel && m.model === rec.recommendedModel;
 
-      const tr = document.createElement("tr");
-      if (isRec) tr.className = "row-recommended";
-      tr.innerHTML = `
-        <td class="model-name">
-          <div class="model-cell-wrap">
-            <span>${escapeHtml(mLabel)}</span>
-            ${isRec ? `<span class="rec-badge">${escapeHtml(badgeTxt)}</span>` : ""}
+      const card = document.createElement("div");
+      card.className = `model-card${isRec ? " is-rec" : ""}`;
+      card.innerHTML = `
+        <div class="model-card-top">
+          <div class="model-card-left">
+            <span class="rank-num mono${isRec ? " active" : ""}">${idx + 1}</span>
+            <div>
+              <div class="model-title-row">
+                <span class="model-title">${escapeHtml(mLabel)}</span>
+                ${isRec ? `<span class="rec-badge">${escapeHtml(badgeTxt)}</span>` : ""}
+              </div>
+              <span class="model-sub">${escapeHtml(mSub)}</span>
+            </div>
           </div>
-        </td>
-        <td class="prob-cell">
-          <div class="prob-row">
-            <span class="prob-value">${pct.toFixed(2)}%</span>
-            <div class="prob-track"><div class="prob-fill fill-${escapeHtml(tierCode)}" style="width:${pct.toFixed(1)}%"></div></div>
+          <div class="model-card-right">
+            <span class="prob-value mono">${pct.toFixed(2)}%</span>
+            <span class="tier-pill tier-${escapeHtml(tierCode)}">${escapeHtml(tLabel)}</span>
           </div>
-        </td>
-        <td class="col-right"><span class="tier-pill tier-${escapeHtml(tierCode)}">${escapeHtml(tLabel)}</span></td>
+        </div>
+        <div class="prob-track"><div class="prob-fill fill-${escapeHtml(tierCode)}" style="width:${pct.toFixed(1)}%"></div></div>
       `;
-      tbody.appendChild(tr);
+      list.appendChild(card);
     });
 
     const eff = audit.effective_csr_observations != null ? audit.effective_csr_observations : 0;
     const vars = audit.observed_variables_count != null ? audit.observed_variables_count : 0;
     el("inputSummaryText").textContent =
       state.lang === "zh"
-        ? `本次有效输入：${eff} 条记录，覆盖 ${vars} / 32 项指标。`
-        : `Valid input used: ${eff} records across ${vars} / 32 variables.`;
+        ? `有效观测 ${eff} 条 · 覆盖 ${vars} / 32 项指标 · 本地推理完成`
+        : `${eff} valid observations · ${vars} / 32 variables · computed locally`;
 
     renderAlerts(data.warnings || [], audit);
   }
@@ -577,7 +723,7 @@
           : `${rejected.length} invalid or conflicting records were excluded:`;
       rejected.forEach((r) => {
         const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${escapeHtml(String(r.time))}</td><td>${escapeHtml(String(r.parameter))}</td><td>${escapeHtml(String(r.raw_value))}</td><td>${escapeHtml(String(r.reason))}</td>`;
+        tr.innerHTML = `<td class="mono">${escapeHtml(String(r.time))}</td><td>${escapeHtml(String(r.parameter))}</td><td class="mono">${escapeHtml(String(r.raw_value))}</td><td>${escapeHtml(String(r.reason))}</td>`;
         rBody.appendChild(tr);
       });
     } else {
